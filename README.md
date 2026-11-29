@@ -46,6 +46,28 @@ while managers oversee menus, tables, staff, planning, payments, and reporting.
 
 ## Architecture
 
+TableKey is a single React SPA on top of a Supabase backend (Postgres + Realtime + Auth).
+The diagrams below are exported into [`architecture/`](architecture) — editable SVG sources
+alongside each PNG, plus an interactive viewer at [`architecture/architecture.html`](architecture/architecture.html).
+
+### System architecture
+
+![TableKey system architecture](architecture/system-architecture.png)
+
+### Data model (ERD)
+
+![TableKey data model](architecture/data-model-erd.png)
+
+### Presence-first order flow
+
+![Presence-first order flow](architecture/order-flow.png)
+
+### Security model
+
+![TableKey security model](architecture/security-model.png)
+
+### Route map
+
 ```
 /:venueSlug/t/:tableSlug   → Customer table page   (anonymous)
 /login                     → Staff email login      (Supabase Auth)

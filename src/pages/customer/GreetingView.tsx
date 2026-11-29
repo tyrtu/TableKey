@@ -383,9 +383,6 @@ export function GreetingView({ table, venue, onContinue }: Props) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              paddingLeft: 20,
-              paddingRight: 20,
-              marginBottom: 2,
             }}>
               <span style={{ fontSize: 16, fontWeight: 700, color: '#1C1917' }}>Today's specials</span>
               <button

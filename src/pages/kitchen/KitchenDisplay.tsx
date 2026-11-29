@@ -336,7 +336,9 @@ export default function KitchenDisplay() {
       {/* Header */}
       <header className="flex items-center justify-between px-5 py-3 bg-gray-900 border-b border-gray-800 shrink-0">
         <div className="flex items-center gap-3">
-          <BrandLogo className="h-8 w-24" />
+          <div className="inline-flex items-center justify-center rounded-xl bg-white px-3 py-1.5 shadow-sm">
+            <BrandLogo className="h-6 w-20" />
+          </div>
           <div>
             <p className="font-bold text-sm text-white leading-tight">Kitchen Display</p>
             <p className="text-xs text-gray-500 leading-tight">
