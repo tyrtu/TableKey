@@ -46,25 +46,30 @@ while managers oversee menus, tables, staff, planning, payments, and reporting.
 
 ## Architecture
 
-TableKey is a single React SPA on top of a Supabase backend (Postgres + Realtime + Auth).
-The diagrams below are exported into [`architecture/`](architecture) — editable SVG sources
-alongside each PNG, plus an interactive viewer at [`architecture/architecture.html`](architecture/architecture.html).
+A single React SPA on top of Supabase (Postgres + Realtime + Auth). Four role-specific
+surfaces ship in one bundle; all money and workflow state is enforced server-side, behind
+row-level security.
 
-### System architecture
+```mermaid
+flowchart LR
+    subgraph Client["React SPA — one bundle"]
+        SPA["Customer · Waiter · Kitchen · Admin<br/>(Vite · TypeScript · Tailwind · Zustand)"]
+    end
+    subgraph Backend["Supabase (trusted)"]
+        API["PostgREST + RPCs<br/>compute_bill · confirm_payment · void · comp"]
+        RLS["Postgres + RLS<br/>every row scoped by venue_id"]
+        RT["Realtime<br/>orders · sessions · requests · payments"]
+    end
+    SPA -->|"supabase-js · JWT (venue_id · role)"| API
+    API --> RLS
+    RLS --> RT
+    RT -.->|"live updates"| SPA
+```
 
-![TableKey system architecture](architecture/system-architecture.png)
-
-### Data model (ERD)
-
-![TableKey data model](architecture/data-model-erd.png)
-
-### Presence-first order flow
-
-![Presence-first order flow](architecture/order-flow.png)
-
-### Security model
-
-![TableKey security model](architecture/security-model.png)
+Diagrams: [system architecture](docs/architecture/system-architecture.md) ·
+[data model / ERD](docs/architecture/database-erd.md) ·
+[presence-first order flow](docs/architecture/order-flow.md) ·
+[security](docs/architecture/security-architecture.md).
 
 ### Route map
 
