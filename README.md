@@ -146,7 +146,7 @@ Run all migration files in order using the Supabase SQL editor or CLI:
 npx supabase db push
 
 # Or run each file manually in the SQL editor in order:
-# 001 → 002 → 003 → ... → 020
+# 001 → 002 → 003 → ... → 021
 ```
 
 See [Migrations reference](#migrations-reference) for what each file does.
@@ -451,7 +451,7 @@ supabase/
 │   ├── mpesa-stk/          # M-Pesa STK push Edge Function (requires wiring)
 │   ├── payment-webhook/    # Payment callback handler (requires wiring)
 │   └── stripe-checkout/    # Stripe Checkout session creator (requires wiring)
-└── migrations/             # 001–020 (see Migrations reference)
+└── migrations/             # 001–021 (see Migrations reference)
 ```
 
 ---
@@ -512,6 +512,7 @@ vercel env add VITE_SENTRY_DSN   # optional
 | `018_presence_confirmation.sql` | Adds waiter-confirmed customer presence and the associated session state transitions. |
 | `019_presence_order_gate.sql` | Enforces presence confirmation before customer order writes. |
 | `020_staff_session_rls_helpers.sql` | Makes staff-session identity helpers safe for RLS policy evaluation without exposing `staff_sessions` to client roles. |
+| `021_order_number_seq_fix.sql` | Restores access to the order/receipt sequence tables and adds a DB-level default so inserts without an explicit `order_number` still get a valid value. |
 
 ---
 

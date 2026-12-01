@@ -1,4 +1,4 @@
--- Migration 018: Fix order_number generation
+-- Migration 021: Fix order_number generation
 -- Migration 017 removed policies on order_number_seq and receipt_number_seq,
 -- blocking the next_order_number() RPC even though it is SECURITY DEFINER.
 -- This restores access and adds a DB-level sequence default as a fallback.
